@@ -6,25 +6,25 @@ const categories = [
   {
     id: 1,
     name: "Signature Rings",
-    image: "https://images.unsplash.com/photo-1605100804763-247f66129865?q=80&w=2787&auto=format&fit=crop",
+    image: "/images/category-rings.png",
     link: "/shop?category=rings"
   },
   {
     id: 2,
     name: "Elegant Necklaces",
-    image: "https://images.unsplash.com/photo-1599643478524-fb524b071725?q=80&w=2787&auto=format&fit=crop",
+    image: "/images/category-necklaces.png",
     link: "/shop?category=necklaces"
   },
   {
     id: 3,
     name: "Classic Bracelets",
-    image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=2940&auto=format&fit=crop",
+    image: "/images/category-bracelets.png",
     link: "/shop?category=bracelets"
   },
   {
     id: 4,
     name: "Statement Earrings",
-    image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=2787&auto=format&fit=crop",
+    image: "/images/category-earrings.png",
     link: "/shop?category=earrings"
   }
 ];
@@ -43,27 +43,31 @@ export default function ShopByCategory() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-12">
           {categories.map((category) => (
-            <Link 
-              key={category.id} 
+            <Link
+              key={category.id}
               href={category.link}
-              className="group relative h-[400px] overflow-hidden rounded-lg block"
+              className="group flex flex-col items-center gap-6"
             >
-              <Image
-                src={category.image}
-                alt={category.name}
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
-              
-              <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between">
-                <h3 className="text-2xl font-serif text-white tracking-wide">
+              <div className="relative w-full aspect-square max-w-[280px] overflow-hidden rounded-full block border-[6px] border-transparent group-hover:border-[#D4AF37]/20 transition-all duration-500">
+                <Image
+                  src={category.image}
+                  alt={category.name}
+                  fill
+                  className="object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                {/* Subtle overlay for luxury feel */}
+                <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors duration-500"></div>
+              </div>
+
+              <div className="flex flex-col items-center gap-2">
+                <h3 className="text-lg md:text-xl font-serif text-[#1A1A1A] tracking-wide text-center group-hover:text-[#D4AF37] transition-colors duration-300">
                   {category.name}
                 </h3>
-                <div className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center opacity-0 translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
-                  <ArrowRight className="text-white w-5 h-5" />
+                <div className="flex items-center gap-1 text-[#D4AF37] opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                  <span className="text-xs font-semibold tracking-widest uppercase">Explore</span>
+                  <ArrowRight className="w-3 h-3" />
                 </div>
               </div>
             </Link>

@@ -12,59 +12,14 @@ import {
   Plus,
   Info,
   Check,
-  Tag,
-  ChevronRight,
-  X,
+  ShieldCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
 
-import BMW5Img from "@/assests/images/Products/BMW 5 Series Windshield.png";
-
-const promoSchema = z.object({
-  promoCode: z.string().min(1, "Please enter a promo code"),
-});
-
-type PromoFormValues = z.infer<typeof promoSchema>;
-
-// const COUPON_DISCOUNT_PERCENT = 10;
-// const MILES_MEMBERSHIP_PRICE = 750;
+import BestsellerRing from "@/assests/images/Products/BMW 5 Series Windshield.png";
 
 export default function Cart() {
   const router = useRouter();
-
-  // const [milesAdded, setMilesAdded] = useState(false);
-  // const [appliedCoupon, setAppliedCoupon] = useState<string | null>(null);
-  // const [couponError, setCouponError] = useState<string | null>(null);
-  // const [showCouponInput, setShowCouponInput] = useState(false);
-
-  const {
-    register,
-    handleSubmit,
-    setValue,
-    formState: { errors },
-  } = useForm<PromoFormValues>({
-    resolver: zodResolver(promoSchema),
-    defaultValues: {
-      promoCode: "",
-    },
-  });
-
-  // const onPromoSubmit = (data: PromoFormValues) => {
-  //   const code = data.promoCode.trim().toUpperCase();
-  //   setAppliedCoupon(code);
-  //   setCouponError(null);
-  //   setShowCouponInput(false);
-  // };
-
-  // const removeCoupon = () => {
-  //   setAppliedCoupon(null);
-  //   setCouponError(null);
-  //   setValue("promoCode", "");
-  // };
 
   const { data: cartResponse, isLoading, isSuccess } = useGetCartQuery();
   const [removeFromCart] = useRemoveFromCartMutation();
@@ -76,16 +31,14 @@ export default function Cart() {
     if (isSuccess && cartResponse?.data) {
       setCartItems(
         cartResponse.data.items.map((item: any) => ({
-          id: item.product.id,
+          id: item.product.id || item.product._id,
           name: item.product.name,
-          vehicle:
-            item.product.compatibleModels?.[0]?.model?.name || "Any Vehicle",
-          city: "Any City",
-          service: "Standard Service",
-          price: item.product.sellingPrice || item.product.mrp || 0,
+          category: item.product.category?.name || "Fine Jewelry",
+          code: item.product.sku || "LUM-JWL",
+          price: item.product.sellingPrice || item.product.basePrice || item.product.mrp || 0,
           originalPrice: item.product.mrp || 0,
           quantity: item.quantity,
-          image: item.product.images?.[0] || BMW5Img,
+          image: item.product.images?.[0] || item.product.thumbnail || "/images/bestseller-ring.png",
         })),
       );
     }
@@ -145,9 +98,7 @@ export default function Cart() {
 
   const handleRemove = async (id: number) => {
     try {
-      // Optimistically update local state for a snappy UI
       setCartItems((items) => items.filter((item) => item.id !== id));
-      // Call the API to remove the item from the backend
       await removeFromCart({ productId: id.toString() }).unwrap();
     } catch (error) {
       console.error("Failed to remove item:", error);
@@ -158,45 +109,38 @@ export default function Cart() {
     (acc, item) => acc + item.price * item.quantity,
     0,
   );
-  // const couponDiscount = appliedCoupon
-  //   ? Math.round(subtotal * (COUPON_DISCOUNT_PERCENT / 100))
-  //   : 0;
-  // const milesDiscount = milesAdded ? MILES_MEMBERSHIP_PRICE : 0;
-  // const discountedSubtotal = subtotal - couponDiscount - milesDiscount;
-  const discountedSubtotal = subtotal;
-  const gst = discountedSubtotal * 0.18;
-  const total = discountedSubtotal + gst;
-  const advance = total * 0.2;
+  const gst = subtotal * 0.03; // Jewelry GST is typically 3% in India
+  const total = subtotal + gst;
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB] font-sans pb-28 lg:pb-20">
-      <div className="bg-white border-b border-[#F0F0F0] py-6 w-full">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-10 flex flex-col md:flex-row items-center justify-center relative">
-          {/* Stepper */}
-          <div className="flex justify-center items-center w-full max-w-2xl text-[12px] md:text-[14px]">
-            <div className="flex flex-col md:flex-row items-center gap-1.5 md:gap-2">
-              <div className="w-6 h-6 md:w-7 md:h-7 rounded-full bg-[#2563EB] text-white flex items-center justify-center font-bold text-[10px] md:text-xs">
+    <div className="min-h-screen bg-[#FDFBF7] font-sans pb-28 lg:pb-20">
+      <div className="bg-white border-b border-[#E5E5E5] py-6 w-full shadow-sm">
+        <div className="max-w-[1200px] mx-auto px-6 md:px-10 flex flex-col md:flex-row items-center justify-center relative">
+          {/* Luxury Stepper */}
+          <div className="flex justify-center items-center w-full max-w-xl text-[12px] md:text-[14px]">
+            <div className="flex flex-col md:flex-row items-center gap-1.5 md:gap-3">
+              <div className="w-6 h-6 md:w-8 md:h-8 rounded-none bg-[#1A1A1A] text-white flex items-center justify-center font-bold text-[10px] md:text-xs">
                 1
               </div>
-              <span className="font-semibold text-[#122434] text-[10px] md:text-sm uppercase tracking-wider md:normal-case">
-                Cart
+              <span className="font-serif font-bold text-[#1A1A1A] text-[10px] md:text-sm uppercase tracking-widest md:normal-case">
+                Bag
               </span>
             </div>
-            <div className="grow border-t border-[#E0E5ED] mx-2 md:mx-4 mt-[-15px] md:mt-0"></div>
-            <div className="flex flex-col md:flex-row items-center gap-1.5 md:gap-2 opacity-60 md:opacity-100">
-              <div className="w-6 h-6 md:w-7 md:h-7 rounded-full bg-[#E0E5ED] text-[#64748B] flex items-center justify-center font-bold text-[10px] md:text-xs">
+            <div className="grow border-t border-[#E5E5E5] mx-2 md:mx-6 mt-[-15px] md:mt-0"></div>
+            <div className="flex flex-col md:flex-row items-center gap-1.5 md:gap-3 opacity-40">
+              <div className="w-6 h-6 md:w-8 md:h-8 rounded-none bg-[#F5F5F5] text-[#666666] flex items-center justify-center font-bold text-[10px] md:text-xs border border-[#E5E5E5]">
                 2
               </div>
-              <span className="font-medium text-[#64748B] text-[10px] md:text-sm uppercase tracking-wider md:normal-case">
+              <span className="font-serif font-medium text-[#666666] text-[10px] md:text-sm uppercase tracking-widest md:normal-case">
                 Checkout
               </span>
             </div>
-            <div className="grow border-t border-[#E0E5ED] mx-2 md:mx-4 mt-[-15px] md:mt-0"></div>
-            <div className="flex flex-col md:flex-row items-center gap-1.5 md:gap-2 opacity-60 md:opacity-100">
-              <div className="w-6 h-6 md:w-7 md:h-7 rounded-full bg-[#E0E5ED] text-[#64748B] flex items-center justify-center font-bold text-[10px] md:text-xs">
+            <div className="grow border-t border-[#E5E5E5] mx-2 md:mx-6 mt-[-15px] md:mt-0"></div>
+            <div className="flex flex-col md:flex-row items-center gap-1.5 md:gap-3 opacity-40">
+              <div className="w-6 h-6 md:w-8 md:h-8 rounded-none bg-[#F5F5F5] text-[#666666] flex items-center justify-center font-bold text-[10px] md:text-xs border border-[#E5E5E5]">
                 3
               </div>
-              <span className="font-medium text-[#64748B] text-[10px] md:text-sm uppercase tracking-wider md:normal-case">
+              <span className="font-serif font-medium text-[#666666] text-[10px] md:text-sm uppercase tracking-widest md:normal-case">
                 Done
               </span>
             </div>
@@ -204,116 +148,101 @@ export default function Cart() {
         </div>
       </div>
 
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10 pt-8">
-        {/* Back Button */}
+      <div className="max-w-[1200px] mx-auto px-6 md:px-10 pt-10">
         <button
-          onClick={() => router.push("/product-details")}
-          className="flex items-center text-[#64748B] hover:text-[#122434] text-sm font-medium mb-8 transition-colors"
+          onClick={() => router.push("/shop")}
+          className="flex items-center text-[#666666] hover:text-[#1A1A1A] text-xs font-semibold tracking-widest uppercase mb-8 transition-colors"
         >
           <ArrowLeft size={16} className="mr-2" />
-          Back to previous page
+          Continue Shopping
         </button>
 
-        <div className="flex flex-col lg:flex-row gap-8 items-start">
+        <div className="flex flex-col lg:flex-row gap-10 items-start">
           {/* Left Column - Cart Items */}
-          <div className="flex-1 w-full lg:max-w-[65%] space-y-6">
-            <div className="bg-white rounded-[16px] p-5 md:p-8 shadow-[0_4px_15px_rgba(0,0,0,0.02)] border border-[#F0F0F0]">
-              <h1 className="text-[15px] md:text-[16px] font-bold text-[#122434] mb-6">
-                Shopping Cart ({cartItems.length} items)
+          <div className="flex-1 w-full lg:max-w-[65%]">
+            <div className="bg-white p-6 md:p-10 border border-[#E5E5E5]">
+              <h1 className="text-2xl font-serif text-[#1A1A1A] mb-8">
+                Your Shopping Bag ({cartItems.length})
               </h1>
 
               {isLoading ? (
-                <div className="text-center py-10 text-[#64748B]">
-                  Loading cart...
+                <div className="text-center py-16 text-[#666666] font-serif">
+                  Preparing your bag...
                 </div>
               ) : cartItems.length === 0 ? (
-                <div className="text-center py-10 text-[#64748B]">
-                  Your cart is empty.
+                <div className="text-center py-20 flex flex-col items-center">
+                  <span className="text-[#666666] font-serif text-lg mb-6">Your shopping bag is empty.</span>
+                  <Link href="/shop" className="bg-[#1A1A1A] text-white px-8 py-3.5 text-xs font-bold uppercase tracking-widest hover:bg-[#D4AF37] transition-all">
+                    Discover Pieces
+                  </Link>
                 </div>
               ) : (
-                <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-6">
                   {cartItems.map((item) => (
                     <div
                       key={item.id}
-                      className="flex flex-col sm:flex-row gap-5 p-5 border border-[#F0F0F0] rounded-[12px]"
+                      className="flex flex-col sm:flex-row gap-6 pb-6 border-b border-[#E5E5E5] last:border-0 last:pb-0"
                     >
                       {/* Product Image */}
-                      <div className="w-[100px] h-[100px] bg-[#F8FAFC] rounded-[8px] border border-[#F1F5F9] flex items-center justify-center p-2 shrink-0">
+                      <div className="w-[120px] h-[120px] bg-[#F5F5F5] flex items-center justify-center shrink-0">
                         <Image
                           src={item.image}
                           alt={item.name}
                           height={500}
                           width={500}
-                          className="w-full h-full object-contain mix-blend-multiply"
+                          className="w-full h-full object-cover"
                         />
                       </div>
 
                       {/* Product Details */}
-                      <div className="flex-1 flex flex-col justify-between">
+                      <div className="flex-1 flex flex-col justify-between py-1">
                         <div className="flex justify-between items-start gap-4">
-                          <div className="space-y-1.5">
-                            <h3 className="text-[14px] md:text-[15px] font-bold text-[#122434] leading-snug">
+                          <div className="space-y-1">
+                            <h3 className="text-lg font-serif text-[#1A1A1A] leading-snug group-hover:text-[#D4AF37] transition-colors">
                               {item.name}
                             </h3>
-                            <div className="space-y-0.5 mt-1">
-                              <p className="text-[12px] text-[#64748B]">
-                                <span className="font-medium">Vehicle:</span>{" "}
-                                {item.vehicle}
-                              </p>
-                              <p className="text-[12px] text-[#64748B]">
-                                <span className="font-medium">City:</span>{" "}
-                                {item.city}
-                              </p>
-                              <p className="text-[12px] text-[#64748B]">
-                                <span className="font-medium">Service:</span>{" "}
-                                {item.service}
-                              </p>
-                            </div>
+                            <p className="text-[10px] font-bold text-[#94A3B8] uppercase tracking-widest mt-1">
+                              {item.category} • {item.code}
+                            </p>
                           </div>
-                          {/* Delete Button */}
                           <button
                             onClick={() => handleRemove(item.id)}
-                            className="text-[#EF4444] hover:bg-red-50 p-2 rounded-md transition-colors shrink-0 -mt-1 -mr-2"
+                            className="text-[#94A3B8] hover:text-[#EF4444] p-2 transition-colors shrink-0 -mr-2"
                           >
-                            <Trash2 size={16} strokeWidth={2.5} />
+                            <Trash2 size={16} strokeWidth={2} />
                           </button>
                         </div>
 
-                        <div className="flex items-end justify-between mt-5">
+                        <div className="flex items-end justify-between mt-6">
                           {/* Quantity Control */}
-                          <div className="flex items-center border border-[#E2E8F0] rounded-[6px] overflow-hidden">
+                          <div className="flex items-center border border-[#E5E5E5] bg-[#FDFBF7]">
                             <button
                               onClick={() => handleDecrement(item.id)}
-                              className="w-8 h-8 flex items-center justify-center bg-white hover:bg-gray-50 text-[#64748B] transition-colors"
+                              className="w-9 h-9 flex items-center justify-center text-[#1A1A1A] hover:bg-[#E5E5E5] hover:text-[#1A1A1A] transition-colors"
                             >
-                              <Minus size={14} />
+                              <Minus size={14} strokeWidth={2} />
                             </button>
-                            <div className="w-8 h-8 flex items-center justify-center font-semibold text-[#122434] text-[13px] border-x border-[#E2E8F0] bg-white">
+                            <div className="w-10 h-9 flex items-center justify-center font-semibold text-[#1A1A1A] text-[13px] border-x border-[#E5E5E5] bg-white">
                               {item.quantity}
                             </div>
                             <button
                               onClick={() => handleIncrement(item.id)}
-                              className="w-8 h-8 flex items-center justify-center bg-white hover:bg-gray-50 text-[#122434] transition-colors"
+                              className="w-9 h-9 flex items-center justify-center text-[#1A1A1A] hover:bg-[#E5E5E5] hover:text-[#1A1A1A] transition-colors"
                             >
-                              <Plus size={14} />
+                              <Plus size={14} strokeWidth={2} />
                             </button>
                           </div>
 
                           {/* Price */}
                           <div className="text-right">
-                            <div className="text-[16px] font-bold text-[#122434] leading-none">
-                              ₹
-                              {(item.price * item.quantity).toLocaleString(
-                                "en-IN",
-                              )}
+                            <div className="text-lg font-bold text-[#1A1A1A] leading-none">
+                              ₹{(item.price * item.quantity).toLocaleString("en-IN")}
                             </div>
-                            <div className="text-[11px] text-[#94A3B8] mt-1.5 font-medium">
-                              ₹
-                              {(
-                                item.originalPrice || item.price
-                              ).toLocaleString("en-IN")}{" "}
-                              each
-                            </div>
+                            {item.originalPrice > item.price && (
+                              <div className="text-[11px] text-[#94A3B8] mt-1.5 font-medium line-through">
+                                ₹{(item.originalPrice).toLocaleString("en-IN")}
+                              </div>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -322,177 +251,39 @@ export default function Cart() {
                 </div>
               )}
             </div>
-
-            {/* Promo Code Section - COMMENTED OUT */}
-            {/* <div className="bg-white rounded-[16px] p-5 md:p-8 shadow-[0_4px_15px_rgba(0,0,0,0.02)] border border-[#F0F0F0]">
-              <h3 className="text-[15px] md:text-[16px] font-bold text-[#122434] mb-4">
-                Apply Coupon
-              </h3>
-
-              {appliedCoupon ? (
-                <div className="flex items-center justify-between bg-[#F0FDF4] border border-[#BBF7D0] rounded-[10px] px-4 py-3">
-                  <div className="flex items-center gap-2">
-                    <Tag size={15} className="text-[#16A34A]" />
-                    <span className="text-[13px] font-bold text-[#16A34A]">
-                      {appliedCoupon}
-                    </span>
-                    <span className="text-[12px] text-[#16A34A]">
-                      — {COUPON_DISCOUNT_PERCENT}% off applied
-                    </span>
-                  </div>
-                  <button
-                    onClick={removeCoupon}
-                    className="text-[#64748B] hover:text-[#EF4444] transition-colors"
-                    aria-label="Remove coupon"
-                  >
-                    <X size={16} />
-                  </button>
-                </div>
-              ) : showCouponInput ? (
-                <form onSubmit={handleSubmit(onPromoSubmit)}>
-                  <div className="flex flex-col sm:flex-row gap-3 mb-2">
-                    <Input
-                      {...register("promoCode")}
-                      placeholder="Enter coupon code"
-                      className={`h-[48px] bg-[#F8FAFC] focus-visible:ring-[#2563EB] focus-visible:ring-offset-0 rounded-[10px] uppercase ${errors.promoCode || couponError ? "border-red-500 focus-visible:ring-red-500" : "border-[#E2E8F0]"}`}
-                    />
-                    <Button
-                      type="submit"
-                      className="h-[48px] px-8 bg-[#133B6C] hover:bg-[#1E4A85] text-white rounded-[10px] font-bold text-[14px] shrink-0"
-                    >
-                      Apply
-                    </Button>
-                  </div>
-                  {(errors.promoCode || couponError) && (
-                    <p className="text-[12px] text-red-500 font-medium mt-1">
-                      {couponError || errors.promoCode?.message}
-                    </p>
-                  )}
-                </form>
-              ) : (
-                <button
-                  onClick={() => setShowCouponInput(true)}
-                  className="w-full flex items-center justify-between bg-[#F8FAFC] border border-[#E2E8F0] rounded-[10px] px-4 h-[48px] text-[#2563EB] hover:bg-[#EFF6FF] transition-colors"
-                >
-                  <div className="flex items-center gap-2">
-                    <Tag size={15} />
-                    <span className="text-[13px] font-semibold">
-                      Apply Coupon
-                    </span>
-                  </div>
-                  <ChevronRight size={16} />
-                </button>
-              )}
-            </div> */}
           </div>
 
           {/* Right Column - Order Summary */}
-          <div className="w-full lg:w-[32%] top-6 lg:sticky">
-            <div className="bg-white rounded-[16px] p-7 shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-[#F0F0F0] space-y-6">
-              <h2 className="text-[16px] font-semibold text-[#122434]">
+          <div className="w-full lg:w-[35%] top-6 lg:sticky">
+            <div className="bg-white p-8 border border-[#E5E5E5] space-y-8">
+              <h2 className="text-xl font-serif text-[#1A1A1A] border-b border-[#E5E5E5] pb-4">
                 Order Summary
               </h2>
 
-              {/* Miles Membership Card - COMMENTED OUT */}
-              {/* <button
-                onClick={() => setMilesAdded((prev) => !prev)}
-                className="w-full flex items-center gap-4 bg-[#1E3A8A] hover:bg-[#1A3375] text-white rounded-[14px] px-5 py-4 transition-all"
-              >
-                <div className="w-10 h-10 bg-white/20 rounded-[10px] flex items-center justify-center shrink-0">
-                  <Tag size={20} className="text-white" />
-                </div>
-                <div className="flex-1 text-left">
-                  <p className="text-[14px] font-bold leading-tight">
-                    Miles Membership
-                  </p>
-                  <p className="text-[12px] text-white/80 mt-0.5">
-                    ₹{MILES_MEMBERSHIP_PRICE} net annual savings
-                  </p>
-                </div>
-                {milesAdded ? (
-                  <div className="w-7 h-7 rounded-full bg-[#16A34A] flex items-center justify-center shrink-0">
-                    <Check size={14} strokeWidth={3} className="text-white" />
-                  </div>
-                ) : (
-                  <span className="text-[22px] font-light text-white/80 shrink-0">
-                    +
-                  </span>
-                )}
-              </button> */}
-
-              <div className="space-y-3">
+              <div className="space-y-4 pt-2">
                 <div className="flex justify-between items-center">
-                  <span className="text-[13px] text-[#64748B]">
-                    Subtotal ({cartItems.length}{" "}
-                    {cartItems.length === 1 ? "Item" : "Items"})
+                  <span className="text-[13px] font-semibold tracking-wider uppercase text-[#666666]">
+                    Subtotal
                   </span>
-                  <span className="text-[14px] font-medium text-[#122434]">
+                  <span className="text-[14px] font-bold text-[#1A1A1A]">
                     ₹{subtotal.toLocaleString("en-IN")}
                   </span>
                 </div>
 
-                {/* Coupon row - COMMENTED OUT */}
-                {/* {appliedCoupon ? (
-                  <div className="flex justify-between items-center">
-                    <div className="flex items-center gap-1.5">
-                      <Tag size={13} className="text-[#16A34A]" />
-                      <span className="text-[13px] text-[#16A34A] font-medium">
-                        {appliedCoupon}
-                      </span>
-                      <button
-                        onClick={removeCoupon}
-                        className="text-[#94A3B8] hover:text-[#EF4444] transition-colors ml-0.5"
-                        aria-label="Remove coupon"
-                      >
-                        <X size={13} />
-                      </button>
-                    </div>
-                    <span className="text-[13px] font-medium text-[#16A34A]">
-                      −₹{couponDiscount.toLocaleString("en-IN")}
-                    </span>
-                  </div>
-                ) : (
-                  <button
-                    onClick={() => {
-                      setShowCouponInput(true);
-                    }}
-                    className="w-full flex items-center justify-between bg-[#F8FAFC] border border-[#E2E8F0] rounded-[10px] px-4 h-[44px] text-[#2563EB] hover:bg-[#EFF6FF] transition-colors"
-                  >
-                    <div className="flex items-center gap-2">
-                      <Tag size={14} />
-                      <span className="text-[13px] font-semibold">
-                        Apply Coupon
-                      </span>
-                    </div>
-                    <ChevronRight size={15} />
-                  </button>
-                )} */}
-
-                {/* Miles discount row - COMMENTED OUT */}
-                {/* {milesAdded && (
-                  <div className="flex justify-between items-center">
-                    <span className="text-[13px] text-[#64748B]">
-                      Miles Membership
-                    </span>
-                    <span className="text-[13px] font-medium text-[#16A34A]">
-                      −₹{milesDiscount.toLocaleString("en-IN")}
-                    </span>
-                  </div>
-                )} */}
-
                 <div className="flex justify-between items-center">
-                  <span className="text-[13px] text-[#64748B]">
-                    Home Service Charge
+                  <span className="text-[13px] font-semibold tracking-wider uppercase text-[#666666]">
+                    Shipping
                   </span>
-                  <span className="text-[14px] font-medium text-[#16A34A]">
-                    Free
+                  <span className="text-[13px] font-bold text-[#D4AF37]">
+                    Complimentary
                   </span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-[13px] text-[#64748B]">GST (18%)</span>
-                  <span className="text-[14px] font-medium text-[#122434]">
-                    ₹
-                    {gst.toLocaleString("en-IN", {
+                  <span className="text-[13px] font-semibold tracking-wider uppercase text-[#666666]">
+                    GST (3%)
+                  </span>
+                  <span className="text-[14px] font-bold text-[#1A1A1A]">
+                    ₹{gst.toLocaleString("en-IN", {
                       minimumFractionDigits: 2,
                       maximumFractionDigits: 2,
                     })}
@@ -500,72 +291,45 @@ export default function Cart() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#F1F5F9] space-y-4">
+              <div className="pt-6 border-t border-[#E5E5E5] space-y-6">
                 <div className="flex justify-between items-center">
-                  <span className="text-[15px] font-semibold text-[#122434]">
+                  <span className="text-lg font-serif font-bold text-[#1A1A1A]">
                     Total
                   </span>
-                  <span className="text-[16px] font-bold text-[#122434]">
-                    ₹
-                    {total.toLocaleString("en-IN", {
+                  <span className="text-xl font-bold text-[#1A1A1A]">
+                    ₹{total.toLocaleString("en-IN", {
                       minimumFractionDigits: 2,
                       maximumFractionDigits: 2,
                     })}
                   </span>
                 </div>
 
-                <div className="bg-[#EFF6FF] text-[#1E40AF] px-3 py-2.5 rounded-[8px] flex justify-between items-center">
-                  <span className="text-[12px] font-medium">
-                    Advance Payment (20%)
-                  </span>
-                  <span className="text-[13px] font-semibold text-[#2563EB]">
-                    ₹
-                    {advance.toLocaleString("en-IN", {
-                      minimumFractionDigits: 2,
-                      maximumFractionDigits: 2,
-                    })}
-                  </span>
-                </div>
-              </div>
-
-              <Link
-                href={cartItems.length === 0 ? "#" : "/cart/checkout"}
-                className={`block w-full ${cartItems.length === 0 ? "pointer-events-none opacity-50" : ""}`}
-              >
-                <Button
-                  disabled={cartItems.length === 0}
-                  className="w-full h-[48px] bg-[#0F1040] hover:bg-[#1A1C60] text-white rounded-[6px] font-medium text-[13px] shadow-sm transition-all focus:ring-0 disabled:bg-[#9CA3AF] disabled:cursor-not-allowed"
+                <Link
+                  href={cartItems.length === 0 ? "#" : "/cart/checkout"}
+                  className={`block w-full ${cartItems.length === 0 ? "pointer-events-none opacity-50" : ""}`}
                 >
-                  Proceed to Checkout
-                </Button>
-              </Link>
-
-              {/* Info Callout */}
-              <div className="bg-[#FEFCE8] border border-[#FEF08A] rounded-[8px] p-4 flex gap-3 text-left">
-                <Info size={16} className="text-[#CA8A04] shrink-0 mt-0.5" />
-                <p className="text-[11px] text-[#854D0E] leading-relaxed">
-                  <span className="font-bold">Advance Payment Required:</span>{" "}
-                  20% advance payment is mandatory to confirm your booking.{" "}
-                  <br />
-                  <br />
-                  Remaining balance can be paid after service completion.
-                </p>
+                  <Button
+                    disabled={cartItems.length === 0}
+                    className="w-full h-14 bg-[#1A1A1A] hover:bg-[#D4AF37] text-white rounded-none font-bold text-xs uppercase tracking-widest transition-all focus:ring-0 disabled:bg-[#9CA3AF] disabled:cursor-not-allowed"
+                  >
+                    Proceed to Checkout
+                  </Button>
+                </Link>
               </div>
 
               {/* Value Props */}
-              <div className="pt-4 space-y-3">
+              <div className="pt-6 space-y-4 border-t border-[#E5E5E5]">
                 {[
-                  "Free installation within city limits",
-                  "1-year warranty on windshield",
-                  "OEM quality guaranteed",
-                  "Same day service available",
+                  "Complimentary Secure Shipping",
+                  "Certificate of Authenticity Included",
+                  "Lifetime Exchange Policy",
                 ].map((item, i) => (
-                  <div key={i} className="flex items-start gap-2">
-                    <Check
+                  <div key={i} className="flex items-center gap-3">
+                    <ShieldCheck
                       size={16}
-                      className="text-[#64748B] shrink-0 mt-0.5"
+                      className="text-[#D4AF37] shrink-0"
                     />
-                    <span className="text-[13px] font-medium text-[#64748B]">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#666666]">
                       {item}
                     </span>
                   </div>
@@ -577,12 +341,12 @@ export default function Cart() {
       </div>
 
       {/* Mobile Sticky Bottom Bar */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-[#F1F5F9] px-4 py-3 z-50 flex items-center gap-3 shadow-[0_-4px_12px_rgba(0,0,0,0.08)]">
-        <div className="flex flex-col shrink-0 w-[75px]">
-          <span className="text-[9px] font-bold text-[#94A3B8] uppercase tracking-wide">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-[#E5E5E5] px-6 py-4 z-50 flex items-center gap-6 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+        <div className="flex flex-col shrink-0">
+          <span className="text-[10px] font-bold text-[#94A3B8] uppercase tracking-widest">
             Total
           </span>
-          <span className="text-[13px] font-bold text-[#122434] leading-tight truncate">
+          <span className="text-base font-bold text-[#1A1A1A] leading-tight truncate">
             ₹
             {total.toLocaleString("en-IN", {
               minimumFractionDigits: 2,
@@ -596,9 +360,9 @@ export default function Cart() {
         >
           <Button
             disabled={cartItems.length === 0}
-            className="w-full h-[46px] bg-[#0F1040] hover:bg-[#1A1C60] text-white rounded-[10px] font-bold text-[13px] shadow-sm transition-all active:scale-95 disabled:bg-[#9CA3AF] disabled:cursor-not-allowed"
+            className="w-full h-12 bg-[#1A1A1A] hover:bg-[#D4AF37] text-white rounded-none font-bold text-xs uppercase tracking-widest transition-all active:scale-95 disabled:bg-[#9CA3AF] disabled:cursor-not-allowed"
           >
-            Proceed to Checkout
+            Checkout
           </Button>
         </Link>
       </div>

@@ -65,7 +65,7 @@ export default function ProductDetails({ onBack }: ProductDetailsProps) {
       toast.success("Item added to cart successfully!");
       refetch();
       refreshUser();
-      // router.push("/cart");
+      router.push("/cart");
     } catch (error: any) {
       toast.error(error?.data?.message || "Failed to add item to cart");
     }
@@ -103,28 +103,62 @@ export default function ProductDetails({ onBack }: ProductDetailsProps) {
   const savings =
     rawOriginalPrice > rawBasePrice ? rawOriginalPrice - rawBasePrice : 0;
 
+  // Static fallback if API doesn't have the product (useful for presentation)
+  const staticFallback = {
+    name: "Eternity Pearl Necklace",
+    type: "Necklaces",
+    code: "LUM-NK-02",
+    price: "2,299",
+    originalPrice: "2,799",
+    savings: "500",
+    discount: "18% off",
+    description: "A timeless piece featuring a luminous freshwater pearl suspended from a delicate 18K gold-plated chain. Perfect for both everyday elegance and special occasions.",
+    image: "/images/category-necklaces.png",
+    models: "",
+    features: [
+      "18K Gold Plated",
+      "Genuine Freshwater Pearl",
+      "Hypoallergenic & Lead-Free",
+      "Adjustable Chain Length"
+    ],
+    certifications: "",
+    warranty: "6 Months",
+    serviceTime: "",
+    sensors: "",
+    includedItems: [
+      "Eternity Pearl Necklace",
+      "Premium Velvet Pouch",
+      "Care Instructions Card",
+      "Authenticity Certificate"
+    ],
+    highlights: [
+      "Handcrafted with precision",
+      "Water-resistant for daily wear",
+      "Anti-tarnish coating"
+    ],
+    rating: 4.8,
+    reviews: 1250,
+  };
+
   // Merge passed product or URL product with defaults so UI remains consistent
   const displayProduct = {
-    name: apiProduct?.name || "",
-    type: apiProduct?.category?.name || "",
-    code: apiProduct?.sku || "",
-    price: rawBasePrice ? rawBasePrice.toLocaleString() : "",
-    originalPrice: rawOriginalPrice ? rawOriginalPrice.toLocaleString() : "",
-    savings: savings > 0 ? savings.toLocaleString() : "",
-    discount: apiProduct?.discount ? `${apiProduct.discount}% off` : "",
-    description: apiProduct?.description || "",
-    image: apiProduct?.images?.[0] || apiProduct?.thumbnail || null,
-    models:
-      apiProduct?.compatibleModels
-        ?.map((cm: any) => cm?.model?.name)
-        .join(", ") || "",
-    features: apiProduct?.features,
-    certifications: apiProduct?.certifications,
-    warranty: apiProduct?.warranty,
-    serviceTime: apiProduct?.serviceTime,
-    sensors: apiProduct?.sensors,
-    includedItems: apiProduct?.includedItems,
-    highlights: apiProduct?.highlights,
+    name: apiProduct?.name || staticFallback.name,
+    type: apiProduct?.category?.name || staticFallback.type,
+    code: apiProduct?.sku || staticFallback.code,
+    price: rawBasePrice ? rawBasePrice.toLocaleString() : staticFallback.price,
+    originalPrice: rawOriginalPrice ? rawOriginalPrice.toLocaleString() : staticFallback.originalPrice,
+    savings: savings > 0 ? savings.toLocaleString() : staticFallback.savings,
+    discount: apiProduct?.discount ? `${apiProduct.discount}% off` : staticFallback.discount,
+    description: apiProduct?.description || staticFallback.description,
+    image: apiProduct?.images?.[0] || apiProduct?.thumbnail || staticFallback.image,
+    models: apiProduct?.compatibleModels?.map((cm: any) => cm?.model?.name).join(", ") || staticFallback.models,
+    features: apiProduct?.features || staticFallback.features,
+    certifications: apiProduct?.certifications || staticFallback.certifications,
+    warranty: apiProduct?.warranty || staticFallback.warranty,
+    serviceTime: apiProduct?.serviceTime || staticFallback.serviceTime,
+    sensors: apiProduct?.sensors || staticFallback.sensors,
+    includedItems: apiProduct?.includedItems || staticFallback.includedItems,
+    highlights: apiProduct?.highlights || staticFallback.highlights,
     rating: 4.8,
     reviews: 1250,
   };
@@ -151,10 +185,10 @@ export default function ProductDetails({ onBack }: ProductDetailsProps) {
               {/* Info Section */}
               <div className="flex-1 space-y-4 md:space-y-5">
                 <div className="space-y-2 md:space-y-3">
-                  <div className="bg-[#E7F4FD] text-[#133B6C] w-fit px-2.5 py-1 rounded-full text-[9px] md:text-[10px] font-bold border border-[#D1E9FA]/50 uppercase tracking-widest">
-                    {displayProduct.type || "Windshield Glass"}
+                  <div className="bg-[#FFF9E5] text-[#D4AF37] w-fit px-2.5 py-1 rounded-full text-[9px] md:text-[10px] font-bold border border-[#FBEBBB] uppercase tracking-widest">
+                    {displayProduct.type || "Fine Jewelry"}
                   </div>
-                  <h1 className="text-[24px] md:text-[30px] font-bold text-[#122434] leading-tight font-sans">
+                  <h1 className="text-[24px] md:text-[30px] font-bold text-[#1A1A1A] leading-tight font-serif">
                     {displayProduct.name}
                   </h1>
                   <p className="text-[11px] md:text-[12px] text-[#94A3B8] font-bold tracking-tight uppercase">
@@ -175,7 +209,7 @@ export default function ProductDetails({ onBack }: ProductDetailsProps) {
                       strokeWidth={1.5}
                     />
                     <span className="text-[10px] md:text-[12px] font-bold text-[#16A34A] text-center">
-                      {displayProduct.warranty}
+                      Anti-Tarnish
                     </span>
                   </div>
                   <div className="bg-linear-to-b from-[#EFF6FF] to-[#DBEAFE] p-3 md:p-4 rounded-[12px] flex flex-col items-center justify-center gap-2 md:gap-3 border border-[#DBEAFE]/40 shadow-xs">
@@ -185,7 +219,7 @@ export default function ProductDetails({ onBack }: ProductDetailsProps) {
                       strokeWidth={1.5}
                     />
                     <span className="text-[10px] md:text-[12px] font-bold text-[#2563EB] text-center">
-                      {displayProduct.serviceTime}
+                      Water Resistant
                     </span>
                   </div>
                   <div className="bg-linear-to-b from-[#FAF5FF] to-[#F3E8FF] p-3 md:p-4 rounded-[12px] flex flex-col items-center justify-center gap-2 md:gap-3 border border-[#F3E8FF]/40 shadow-xs">
@@ -195,7 +229,7 @@ export default function ProductDetails({ onBack }: ProductDetailsProps) {
                       strokeWidth={1.5}
                     />
                     <span className="text-[10px] md:text-[12px] font-bold text-[#9333EA] text-center">
-                      OEM Quality
+                      Hypoallergenic
                     </span>
                   </div>
                 </div>
@@ -224,50 +258,34 @@ export default function ProductDetails({ onBack }: ProductDetailsProps) {
 
             {/* Specifications */}
             <div className="bg-white rounded-[12px] p-5 md:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-[#F0F0F0]">
-              <h2 className="text-[18px] md:text-[20px] font-bold text-[#122434] mb-5 md:mb-6">
+              <h2 className="text-[18px] md:text-[20px] font-bold text-[#1A1A1A] font-serif mb-5 md:mb-6">
                 Specifications
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-4 md:gap-y-6">
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center border-b border-[#F0F0F0] pb-3 gap-1 sm:gap-4">
-                  <span className="text-[14px] text-[#64748B]">Glass Type</span>
-                  <span className="text-[14px] font-bold text-[#122434]">
-                    Laminated Safety Glass
+                  <span className="text-[14px] text-[#64748B]">Material</span>
+                  <span className="text-[14px] font-bold text-[#1A1A1A]">
+                    18K Gold Plated Stainless Steel
                   </span>
                 </div>
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center border-b border-[#F0F0F0] pb-3 gap-1 sm:gap-4">
-                  <span className="text-[14px] text-[#64748B]">Thickness</span>
-                  <span className="text-[14px] font-bold text-[#122434]">
-                    5-8mm (vehicle specific)
-                  </span>
-                </div>
-                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center border-b border-[#F0F0F0] pb-3 gap-1 sm:gap-4">
-                  <span className="text-[14px] text-[#64748B]">
-                    Certification
-                  </span>
-                  <span className="text-[14px] font-bold text-[#122434]">
-                    {displayProduct.certifications}
-                  </span>
-                </div>
-                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center border-b border-[#F0F0F0] pb-3 gap-1 sm:gap-4">
-                  <span className="text-[14px] text-[#64748B]">Warranty</span>
-                  <span className="text-[14px] font-bold text-[#122434]">
-                    {displayProduct.warranty}
+                  <span className="text-[14px] text-[#64748B]">Stone</span>
+                  <span className="text-[14px] font-bold text-[#1A1A1A]">
+                    Premium Cubic Zirconia
                   </span>
                 </div>
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center border-b border-[#F0F0F0] pb-3 gap-1 sm:gap-4">
                   <span className="text-[14px] text-[#64748B]">
-                    Service Time
+                    Coating
                   </span>
-                  <span className="text-[14px] font-bold text-[#122434]">
-                    {displayProduct.serviceTime}
+                  <span className="text-[14px] font-bold text-[#1A1A1A]">
+                    Anti-Tarnish PVD Coating
                   </span>
                 </div>
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center border-b border-[#F0F0F0] pb-3 gap-1 sm:gap-4">
-                  <span className="text-[14px] text-[#64748B]">
-                    Sensor Support
-                  </span>
-                  <span className="text-[14px] font-bold text-[#122434]">
-                    {displayProduct.sensors}
+                  <span className="text-[14px] text-[#64748B]">Weight</span>
+                  <span className="text-[14px] font-bold text-[#1A1A1A]">
+                    Lightweight (approx. 5g)
                   </span>
                 </div>
               </div>
@@ -308,47 +326,39 @@ export default function ProductDetails({ onBack }: ProductDetailsProps) {
               </ul>
             </div>
 
-            {/* Installation Process */}
+            {/* Care Instructions Process */}
             <div className="bg-white rounded-[12px] p-8 shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-[#F0F0F0]">
-              <h2 className="text-[20px] font-bold text-[#122434] mb-8">
-                Installation Process
+              <h2 className="text-[20px] font-bold text-[#1A1A1A] font-serif mb-8">
+                Care Instructions
               </h2>
               <div className="space-y-8">
                 {[
                   {
-                    title: "Vehicle Inspection",
-                    desc: "Thorough inspection of existing windshield and damage assessment.",
+                    title: "Keep It Dry",
+                    desc: "Although water-resistant, it's best to avoid prolonged exposure to water to keep the shine intact.",
                   },
                   {
-                    title: "Glass Preparation",
-                    desc: "OEM glass prepared and sensor/camera compatibility verified.",
+                    title: "Avoid Harsh Chemicals",
+                    desc: "Keep your jewelry away from perfumes, lotions, and cleaning agents.",
                   },
                   {
-                    title: "Old Glass Removal",
-                    desc: "Careful removal of damaged windshield without harming the vehicle.",
+                    title: "Store Carefully",
+                    desc: "Store in the provided pouch or a soft-lined jewelry box when not in use.",
                   },
                   {
-                    title: "Installation",
-                    desc: "Professional installation with premium adhesive and proper alignment.",
-                  },
-                  {
-                    title: "Sensor Calibration",
-                    desc: "Rain sensor, camera, and ADAS system calibration and testing.",
-                  },
-                  {
-                    title: "Quality Check",
-                    desc: "Final inspection, leak test, and quality assurance before handover.",
+                    title: "Clean Gently",
+                    desc: "Use a soft, lint-free cloth to gently wipe your jewelry and remove everyday dirt.",
                   },
                 ].map((step, i) => (
                   <div key={i} className="flex gap-6 relative group">
-                    {i !== 5 && (
+                    {i !== 3 && (
                       <div className="absolute left-[15px] top-[30px] bottom-[-32px] w-[2px] bg-[#F1F5F9]" />
                     )}
-                    <div className="w-8 h-8 rounded-full bg-linear-to-br from-[#133B6C] to-[#1E5A96] flex items-center justify-center text-white text-[14px] font-bold shrink-0 relative z-10 transition-transform group-hover:scale-110 shadow-sm">
+                    <div className="w-8 h-8 rounded-full bg-linear-to-br from-[#1A1A1A] to-[#333333] flex items-center justify-center text-[#D4AF37] text-[14px] font-bold shrink-0 relative z-10 transition-transform group-hover:scale-110 shadow-sm">
                       {i + 1}
                     </div>
                     <div className="space-y-1">
-                      <h4 className="font-bold text-[#122434] text-[15px]">
+                      <h4 className="font-bold text-[#1A1A1A] text-[15px]">
                         {step.title}
                       </h4>
                       <p className="text-[13px] text-[#64748B] leading-relaxed">
@@ -423,7 +433,7 @@ export default function ProductDetails({ onBack }: ProductDetailsProps) {
                 {apiProduct?.inCart ? (
                   <Button
                     onClick={() => router.push("/cart")}
-                    className="w-full h-[54px] bg-linear-to-r from-[#16A34A] to-[#15803d] hover:opacity-90 text-white rounded-[10px] font-bold text-[15px] flex items-center justify-center gap-3 shadow-lg transition-all active:scale-[0.98]"
+                    className="w-full h-[54px] bg-[#D4AF37] hover:bg-[#b5952f] text-white rounded-[10px] font-bold text-[15px] flex items-center justify-center gap-3 shadow-lg transition-all active:scale-[0.98]"
                   >
                     <CheckCircle2 size={18} /> GO TO CART
                   </Button>
@@ -431,7 +441,7 @@ export default function ProductDetails({ onBack }: ProductDetailsProps) {
                   <Button
                     onClick={handleAddToCart}
                     disabled={isAddingToCart}
-                    className="w-full h-[54px] bg-linear-to-r from-[#122434] to-[#1E3A5F] hover:opacity-90 text-white rounded-[10px] font-bold text-[15px] flex items-center justify-center gap-3 shadow-lg transition-all active:scale-[0.98] disabled:opacity-70"
+                    className="w-full h-[54px] bg-white border-2 border-[#1A1A1A] hover:bg-[#F9F9F9] text-[#1A1A1A] rounded-[10px] font-bold text-[15px] flex items-center justify-center gap-3 transition-all active:scale-[0.98] disabled:opacity-70"
                   >
                     <ShoppingCart size={18} />{" "}
                     {isAddingToCart ? "Adding..." : "Add to Cart"}
@@ -440,9 +450,9 @@ export default function ProductDetails({ onBack }: ProductDetailsProps) {
                 <Button
                   disabled={isBooking || isAddingToCart}
                   onClick={handleBookNow}
-                  className="w-full h-[54px] bg-linear-to-r from-[#FF8035] to-[#FF6B1A] hover:opacity-95 text-white rounded-[10px] font-bold text-[15px] shadow-lg shadow-orange-100 transition-all active:scale-[0.98] disabled:opacity-70"
+                  className="w-full h-[54px] bg-[#1A1A1A] hover:bg-[#333333] text-white rounded-[10px] font-bold text-[15px] shadow-lg transition-all active:scale-[0.98] disabled:opacity-70"
                 >
-                  {isBooking ? "Booking..." : "Book Now"}
+                  {isBooking ? "Processing..." : "Buy Now"}
                 </Button>
               </div>
 
@@ -459,11 +469,10 @@ export default function ProductDetails({ onBack }: ProductDetailsProps) {
               </ul> */}
 
               {/* Info Box - Gradient Style */}
-              <div className="bg-linear-to-br from-[#EFF6FF] to-[#DBEAFE] border border-[#BFDBFE]/50 p-4 rounded-xl flex items-start gap-3 shadow-xs">
-                <Info size={18} className="text-[#2563EB] shrink-0 mt-0.5" />
-                <p className="text-[12px] text-[#1E40AF] leading-relaxed font-semibold">
-                  Final price may vary based on your vehicle model and variant.
-                  Get exact pricing after car selection.
+              <div className="bg-[#FFF9E5] border border-[#FBEBBB] p-4 rounded-xl flex items-start gap-3 shadow-xs">
+                <Info size={18} className="text-[#D4AF37] shrink-0 mt-0.5" />
+                <p className="text-[12px] text-[#8C7323] leading-relaxed font-semibold">
+                  Each piece is delicately crafted. Please allow slight variations in detailing which make your jewelry unique.
                 </p>
               </div>
             </div>
@@ -501,9 +510,9 @@ export default function ProductDetails({ onBack }: ProductDetailsProps) {
           <Button
             disabled={isBooking || isAddingToCart}
             onClick={handleBookNow}
-            className="flex-1 h-[48px] bg-linear-to-r from-[#FF8035] to-[#FF6B1A] text-white rounded-xl font-bold text-[14px] shadow-md shadow-orange-100 transition-all active:scale-95 disabled:opacity-70"
+            className="flex-1 h-[48px] bg-[#1A1A1A] text-white rounded-xl font-bold text-[14px] shadow-md transition-all active:scale-95 disabled:opacity-70"
           >
-            {isBooking ? "Booking..." : "Book Now"}
+            {isBooking ? "Processing..." : "Buy Now"}
           </Button>
         </div>
       </div>

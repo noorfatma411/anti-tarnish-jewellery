@@ -10,13 +10,13 @@ export default function ProductDetailsPage() {
   return (
     <div className="min-h-screen bg-[#f9fafb]">
       {/* Breadcrumb Header matching existing style */}
-      <div className="bg-[#133B6C] w-full py-3 text-white font-sans">
+      <div className="bg-[#1A1A1A] w-full py-3 text-white font-sans">
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 text-[13px] md:text-[14px] flex items-center gap-2">
           <span
-            className="text-white/70 hover:text-white hover:underline transition-all cursor-pointer"
-            onClick={() => router.push("/products")}
+            className="text-white/70 hover:text-[#D4AF37] hover:underline transition-all cursor-pointer"
+            onClick={() => router.push("/shop")}
           >
-            Products
+            Shop
           </span>
           <span className="text-white/40 opacity-50">&gt;</span>
           <span className="font-medium text-white">Product Details</span>

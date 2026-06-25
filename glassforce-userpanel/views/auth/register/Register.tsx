@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Mail, Lock, ArrowRight, Eye, EyeOff, Phone } from "lucide-react";
+import Image from "next/image";
+import { Mail, Lock, ArrowRight, Eye, EyeOff, Phone, User } from "lucide-react";
 import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
@@ -78,95 +79,94 @@ export default function Register() {
   };
 
   return (
-    <div className="flex min-h-screen w-full bg-white font-sans overflow-hidden">
-      {/* Left Side: Branding and Stats */}
-      <div className="hidden lg:flex lg:w-1/2 bg-[#133B6C] flex-col justify-center items-center p-16 text-white relative overflow-hidden">
-        {/* Decorative background circle */}
-        <div className="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] bg-[#244787] rounded-full blur-[120px] opacity-40" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-[#1A3154] rounded-full blur-[100px] opacity-40" />
+    <div className="flex h-screen w-full bg-[#FDFBF7] font-sans overflow-hidden">
+      {/* Left Side: Branding Image */}
+      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden flex-col justify-between p-16">
+        <Image 
+          src="/images/bestseller-ring.png"
+          alt="Lumina Jewellery"
+          fill
+          className="object-cover object-center absolute inset-0 z-0"
+        />
+        {/* Dark overlay for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/70 z-10" />
 
-        <div className="relative z-10 space-y-12 w-full max-w-[440px]">
+        <div className="relative z-20 space-y-12 w-full max-w-[440px]">
           {/* Logo */}
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-base font-bold shadow-2xl">
-              GF
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#D4AF37] text-white text-lg font-serif italic shadow-2xl">
+              L
             </div>
             <div className="flex flex-col">
-              <span className="text-base font-extrabold leading-tight tracking-tight">
-                Glass Force
+              <span className="text-xl font-serif text-white tracking-wide">
+                Lumina
               </span>
-              <span className="text-[8px] font-medium tracking-widest text-white/60 uppercase">
-                Premium Auto Glass
+              <span className="text-[9px] font-semibold tracking-[0.2em] text-[#D4AF37] uppercase">
+                Premium Jewellery
               </span>
-            </div>
-          </div>
-
-          {/* Content */}
-          <div className="max-w-lg">
-            <h1 className="text-3xl font-bold leading-[1.2] tracking-tight mb-5">
-              Premium Glass <br /> Replacement at <br /> Your Doorstep
-            </h1>
-            <p className="text-sm text-white/70 leading-relaxed font-light max-w-[380px]">
-              Experience hassle-free automobile glass replacement with OEM-grade
-              quality and trusted workshops across India.
-            </p>
-          </div>
-
-          {/* Stats */}
-          <div className="flex gap-10">
-            <div>
-              <p className="text-2xl font-bold mb-0.5">500+</p>
-              <p className="text-[9px] text-white/50 uppercase tracking-[0.2em] font-medium">
-                Happy Customers
-              </p>
-            </div>
-            <div>
-              <p className="text-2xl font-bold mb-0.5">50+</p>
-              <p className="text-[9px] text-white/50 uppercase tracking-[0.2em] font-medium">
-                Workshops
-              </p>
-            </div>
-            <div>
-              <p className="text-2xl font-bold mb-0.5">12+</p>
-              <p className="text-[9px] text-white/50 uppercase tracking-[0.2em] font-medium">
-                States
-              </p>
             </div>
           </div>
         </div>
 
-        {/* Footer (Absolute Bottom) */}
-        <div className="absolute bottom-8 left-16 z-10">
-          <p className="text-[9px] text-white/30 tracking-wide">
-            © 2024 Glass Force. All rights reserved.
-          </p>
+        {/* Content & Stats at Bottom */}
+        <div className="relative z-20 w-full max-w-[440px] mt-auto">
+          <div className="mb-10">
+            <h1 className="text-4xl font-serif text-white leading-tight tracking-wide mb-4">
+              Discover <br /> Everyday Luxury.
+            </h1>
+            <p className="text-sm text-white/80 leading-relaxed font-light max-w-[380px]">
+              Join Lumina to unlock exclusive collections, early access to sales, and a beautifully curated shopping experience.
+            </p>
+          </div>
+
+          {/* Pillars */}
+          <div className="flex gap-8 border-t border-white/20 pt-6">
+            <div>
+              <p className="text-lg font-serif text-white mb-1">18k Gold</p>
+              <p className="text-[9px] text-[#D4AF37] uppercase tracking-[0.2em] font-medium">
+                Premium Plating
+              </p>
+            </div>
+            <div>
+              <p className="text-lg font-serif text-white mb-1">Anti-Tarnish</p>
+              <p className="text-[9px] text-[#D4AF37] uppercase tracking-[0.2em] font-medium">
+                Water-Resistant
+              </p>
+            </div>
+            <div>
+              <p className="text-lg font-serif text-white mb-1">Lifetime</p>
+              <p className="text-[9px] text-[#D4AF37] uppercase tracking-[0.2em] font-medium">
+                Shine Guarantee
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 
       {/* Right Side: Registration Form */}
-      <div className="w-full lg:w-1/2 flex flex-col justify-center items-center p-6 md:p-10 bg-[#F9FAFB]">
+      <div className="w-full lg:w-1/2 flex flex-col justify-center items-center p-6 md:p-10 bg-white shadow-[-10px_0_30px_rgba(0,0,0,0.02)] z-30 overflow-y-auto">
         <div className="w-full max-w-[360px]">
           {/* Mobile Logo */}
-          <div className="flex lg:hidden items-center gap-2 mb-8 justify-center">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#133B6C] text-base font-bold text-white shadow-lg">
-              GF
+          <div className="flex lg:hidden items-center gap-3 mb-6 justify-center">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#D4AF37] text-white text-lg font-serif italic shadow-lg">
+              L
             </div>
-            <div className="flex flex-col">
-              <span className="text-base font-extrabold text-[#133B6C] leading-none">
-                Glass Force
+            <div className="flex flex-col text-center">
+              <span className="text-xl font-serif text-[#1A1A1A] tracking-wide">
+                Lumina
               </span>
-              <span className="text-[8px] font-medium text-[#A0A0A0] uppercase tracking-wider">
-                Premium Auto Glass
+              <span className="text-[9px] font-semibold text-[#D4AF37] uppercase tracking-[0.2em]">
+                Premium Jewellery
               </span>
             </div>
           </div>
 
-          <div className="text-center mb-7">
-            <h2 className="text-2xl font-bold text-[#122434] tracking-tight mb-1.5">
+          <div className="text-center mb-6">
+            <h2 className="text-2xl font-serif text-[#1A1A1A] tracking-wide mb-1">
               Create Account
             </h2>
-            <p className="text-[#A0A0A0] text-[13px] font-medium">
-              Join Glass Force for premium service
+            <p className="text-[#666666] text-[12px] font-light">
+              Join Lumina for a premium experience.
             </p>
           </div>
 
@@ -175,7 +175,7 @@ export default function Register() {
             type="button"
             onClick={() => loginWithGoogle()}
             disabled={isGoogleLoading}
-            className="w-full flex items-center justify-center gap-2.5 bg-white border border-[#E0E5ED] rounded-xl py-3 text-[12px] font-bold text-[#122434] shadow-sm hover:shadow-md hover:bg-gray-50 transition-all duration-300 active:scale-[0.98]"
+            className="w-full flex items-center justify-center gap-2.5 bg-white border border-[#E5E5E5] rounded-none py-3.5 text-[12px] font-semibold tracking-wider uppercase text-[#1A1A1A] hover:border-[#1A1A1A] transition-all duration-300 active:scale-[0.98]"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24">
               <path
@@ -195,16 +195,16 @@ export default function Register() {
                 fill="#EA4335"
               />
             </svg>
-            {isGoogleLoading ? "Signing in..." : "Continue with Google"}
+            {isGoogleLoading ? "SIGNING UP..." : "CONTINUE WITH GOOGLE"}
           </button>
 
-          <div className="relative my-7">
+          <div className="relative my-6">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-[#E0E5ED]"></div>
+              <div className="w-full border-t border-[#F0F0F0]"></div>
             </div>
-            <div className="relative flex justify-center text-[9px] uppercase tracking-[0.1em] font-bold">
-              <span className="bg-[#F9FAFB] px-3 text-[#A0A0A0]">
-                or continue with email
+            <div className="relative flex justify-center text-[10px] uppercase tracking-[0.1em] font-semibold">
+              <span className="bg-white px-4 text-[#A0A0A0]">
+                OR EMAIL
               </span>
             </div>
           </div>
@@ -212,36 +212,20 @@ export default function Register() {
           {/* Registration Form */}
           <form className="space-y-4" onSubmit={handleSubmit}>
             <div className="space-y-1">
-              <label className="text-[11px] font-bold text-[#122434] ml-1 uppercase tracking-wide">
+              <label className="text-[10px] font-bold text-[#666666] ml-1 uppercase tracking-widest">
                 Full Name
               </label>
-              <input
-                type="text"
-                name="fullName"
-                value={formData.fullName}
-                onChange={handleChange}
-                placeholder="John Doe"
-                className="block w-full px-4 py-2.5 bg-white border border-[#E0E5ED] rounded-xl text-[13px] placeholder:text-[#A0A0A0] focus:outline-none focus:ring-4 focus:ring-[#133B6C]/5 focus:border-[#133B6C] transition-all duration-300"
-                required
-                disabled={loading}
-              />
-            </div>
-
-            <div className="space-y-1">
-              <label className="text-[11px] font-bold text-[#122434] ml-1 uppercase tracking-wide">
-                Email Address
-              </label>
               <div className="relative group">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#A0A0A0] group-focus-within:text-[#133B6C] transition-colors">
-                  <Mail size={15} />
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#A0A0A0] group-focus-within:text-[#D4AF37] transition-colors">
+                  <User size={16} strokeWidth={1.5} />
                 </div>
                 <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
+                  type="text"
+                  name="fullName"
+                  value={formData.fullName}
                   onChange={handleChange}
-                  placeholder="you@example.com"
-                  className="block w-full pl-10 pr-4 py-2.5 bg-white border border-[#E0E5ED] rounded-xl text-[13px] placeholder:text-[#A0A0A0] focus:outline-none focus:ring-4 focus:ring-[#133B6C]/5 focus:border-[#133B6C] transition-all duration-300"
+                  placeholder="John Doe"
+                  className="block w-full pl-11 pr-4 py-3 bg-[#FDFBF7] border border-[#E5E5E5] rounded-none text-[13px] placeholder:text-[#A0A0A0] focus:outline-none focus:ring-1 focus:ring-[#D4AF37] focus:border-[#D4AF37] transition-all duration-300 [&:-webkit-autofill]:shadow-[inset_0_0_0px_1000px_#FDFBF7]"
                   required
                   disabled={loading}
                 />
@@ -249,12 +233,33 @@ export default function Register() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-[11px] font-bold text-[#122434] ml-1 uppercase tracking-wide">
+              <label className="text-[10px] font-bold text-[#666666] ml-1 uppercase tracking-widest">
+                Email Address
+              </label>
+              <div className="relative group">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#A0A0A0] group-focus-within:text-[#D4AF37] transition-colors">
+                  <Mail size={16} strokeWidth={1.5} />
+                </div>
+                <input
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="you@example.com"
+                  className="block w-full pl-11 pr-4 py-3 bg-[#FDFBF7] border border-[#E5E5E5] rounded-none text-[13px] placeholder:text-[#A0A0A0] focus:outline-none focus:ring-1 focus:ring-[#D4AF37] focus:border-[#D4AF37] transition-all duration-300 [&:-webkit-autofill]:shadow-[inset_0_0_0px_1000px_#FDFBF7]"
+                  required
+                  disabled={loading}
+                />
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <label className="text-[10px] font-bold text-[#666666] ml-1 uppercase tracking-widest">
                 Mobile Number
               </label>
               <div className="relative group">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#A0A0A0] group-focus-within:text-[#133B6C] transition-colors">
-                  <Phone size={15} />
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#A0A0A0] group-focus-within:text-[#D4AF37] transition-colors">
+                  <Phone size={16} strokeWidth={1.5} />
                 </div>
                 <input
                   type="tel"
@@ -263,7 +268,7 @@ export default function Register() {
                   onChange={handleChange}
                   placeholder="+91 98765 43210"
                   maxLength={15}
-                  className="block w-full pl-10 pr-4 py-2.5 bg-white border border-[#E0E5ED] rounded-xl text-[13px] placeholder:text-[#A0A0A0] focus:outline-none focus:ring-4 focus:ring-[#133B6C]/5 focus:border-[#133B6C] transition-all duration-300"
+                  className="block w-full pl-11 pr-4 py-3 bg-[#FDFBF7] border border-[#E5E5E5] rounded-none text-[13px] placeholder:text-[#A0A0A0] focus:outline-none focus:ring-1 focus:ring-[#D4AF37] focus:border-[#D4AF37] transition-all duration-300 [&:-webkit-autofill]:shadow-[inset_0_0_0px_1000px_#FDFBF7]"
                   required
                   disabled={loading}
                 />
@@ -271,20 +276,12 @@ export default function Register() {
             </div>
 
             <div className="space-y-1">
-              <div className="flex justify-between items-center px-1">
-                <label className="text-[11px] font-bold text-[#122434] uppercase tracking-wide">
-                  Password
-                </label>
-                <Link
-                  href="/forgot-password"
-                  className="text-[10px] font-bold text-[#133B6C] hover:underline"
-                >
-                  Forgot password?
-                </Link>
-              </div>
+              <label className="text-[10px] font-bold text-[#666666] ml-1 uppercase tracking-widest">
+                Password
+              </label>
               <div className="relative group">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#A0A0A0] group-focus-within:text-[#133B6C] transition-colors">
-                  <Lock size={15} />
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#A0A0A0] group-focus-within:text-[#D4AF37] transition-colors">
+                  <Lock size={16} strokeWidth={1.5} />
                 </div>
                 <input
                   type={showPassword ? "text" : "password"}
@@ -292,16 +289,16 @@ export default function Register() {
                   value={formData.password}
                   onChange={handleChange}
                   placeholder="••••••••"
-                  className="block w-full pl-10 pr-11 py-2.5 bg-white border border-[#E0E5ED] rounded-xl text-[13px] placeholder:text-[#A0A0A0] focus:outline-none focus:ring-4 focus:ring-[#133B6C]/5 focus:border-[#133B6C] transition-all duration-300"
+                  className="block w-full pl-11 pr-11 py-3 bg-[#FDFBF7] border border-[#E5E5E5] rounded-none text-[13px] placeholder:text-[#A0A0A0] focus:outline-none focus:ring-1 focus:ring-[#D4AF37] focus:border-[#D4AF37] transition-all duration-300 [&:-webkit-autofill]:shadow-[inset_0_0_0px_1000px_#FDFBF7]"
                   required
                   disabled={loading}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-4 flex items-center text-[#A0A0A0] hover:text-[#133B6C] transition-colors"
+                  className="absolute inset-y-0 right-0 pr-4 flex items-center text-[#A0A0A0] hover:text-[#1A1A1A] transition-colors"
                 >
-                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                  {showPassword ? <EyeOff size={16} strokeWidth={1.5} /> : <Eye size={16} strokeWidth={1.5} />}
                 </button>
               </div>
             </div>
@@ -309,18 +306,18 @@ export default function Register() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2.5 bg-[#133B6C] text-white py-3 rounded-xl font-bold text-[13px] shadow-lg shadow-[#133B6C]/10 hover:bg-[#1A3154] transition-all duration-300 active:scale-[0.98] mt-3 disabled:opacity-70 disabled:cursor-not-allowed"
+              className="w-full flex items-center justify-center gap-3 bg-[#1A1A1A] text-white py-3.5 rounded-none font-semibold tracking-widest uppercase text-[12px] hover:bg-[#D4AF37] transition-colors duration-300 active:scale-[0.98] mt-4 disabled:opacity-70 disabled:cursor-not-allowed shadow-lg"
             >
-              {loading ? "Creating Account..." : "Create Account"}
-              {!loading && <ArrowRight size={16} />}
+              {loading ? "CREATING ACCOUNT..." : "CREATE ACCOUNT"}
+              {!loading && <ArrowRight size={16} strokeWidth={2} />}
             </button>
           </form>
 
-          <p className="mt-8 text-center text-[13px] text-[#A0A0A0] font-medium">
+          <p className="mt-5 text-center text-[12px] text-[#666666] font-medium tracking-wide">
             Already have an account?{" "}
             <Link
               href="/login"
-              className="text-[#133B6C] font-bold hover:underline"
+              className="text-[#1A1A1A] font-bold hover:text-[#D4AF37] transition-colors uppercase tracking-widest"
             >
               Sign In
             </Link>

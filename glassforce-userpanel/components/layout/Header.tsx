@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { User, Menu, X, LogOut, ShoppingCart } from "lucide-react";
+import { User, Menu, X, LogOut, ShoppingCart, Heart } from "lucide-react";
 import { useState, useEffect } from "react";
 import { logoutUser } from "@/service/authService";
 import { toast } from "react-toastify";
@@ -37,15 +37,16 @@ export default function Header() {
 
   const navLinks = [
     { name: "Home", href: "/" },
-    { name: "Shop", href: "/products" },
-    { name: "Collections", href: "/collections" },
-    { name: "Track Order", href: "/bookings" },
+    { name: "Shop", href: "/shop" },
+    { name: "Favorites", href: "/favorites" },
+    { name: "Orders", href: "/orders" },
+    { name: "About Us", href: "/about-us" },
   ];
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
   return (
-    <header className="w-full bg-card border-b border-border font-sans relative z-100">
+    <header className="w-full bg-[#FDFBF7] border-b border-[#D4AF37]/20 font-sans relative z-100">
       <div className="w-full px-4 py-3 flex items-center justify-between">
         {/* Left Side: Logo and Company Name */}
         <div className="flex items-center gap-2 md:gap-3">
@@ -77,11 +78,10 @@ export default function Header() {
               >
                 <Link
                   href={link.href}
-                  className={`rounded-lg px-3 py-2 lg:px-4 text-sm font-semibold transition-all ${
-                    isActive
-                      ? "bg-primary text-primary-foreground shadow-sm hover:scale-105"
-                      : "text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
-                  }`}
+                  className={`px-3 py-2 lg:px-4 text-sm uppercase tracking-wider font-semibold transition-all ${isActive
+                      ? "text-[#D4AF37] border-b-2 border-[#D4AF37]"
+                      : "text-[#1A1A1A]/70 hover:text-[#D4AF37]"
+                    }`}
                 >
                   {link.name}
                 </Link>
@@ -93,24 +93,26 @@ export default function Header() {
         {/* Right Side: Contact, Login, and Hamburger (Mobile) */}
         <div className="flex items-center gap-1.5 md:gap-3">
           {isLoggedIn && (
-            <div className="hidden lg:flex items-center gap-2 mr-2 border-r border-border pr-3">
-              <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">
+            <div className="hidden lg:flex items-center gap-2 mr-2 border-r border-[#D4AF37]/20 pr-3">
+              <div className="h-8 w-8 rounded-full bg-[#D4AF37]/10 flex items-center justify-center text-[#D4AF37] font-bold text-xs">
                 {userName?.charAt(0).toUpperCase() || "U"}
               </div>
-              <span className="text-sm font-medium text-foreground max-w-[100px] truncate">
+              <span className="text-sm font-medium text-[#1A1A1A] max-w-[100px] truncate">
                 {userName}
               </span>
             </div>
           )}
 
+
+
           {isLoggedIn && (
             <Link
               href="/cart"
-              className="hidden md:flex relative items-center justify-center p-2 mr-1 rounded-lg text-muted-foreground hover:bg-accent transition-colors"
+              className="hidden md:flex relative items-center justify-center p-2 mr-1 text-[#1A1A1A]/70 hover:text-[#D4AF37] transition-colors"
             >
               <ShoppingCart size={20} />
               {cartItemsCount > 0 && (
-                <span className="absolute top-0 right-0 -mt-1 -mr-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
+                <span className="absolute top-0 right-0 -mt-1 -mr-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#D4AF37] text-[10px] font-bold text-white">
                   {cartItemsCount}
                 </span>
               )}
@@ -120,7 +122,7 @@ export default function Header() {
           {isLoggedIn ? (
             <button
               onClick={handleAuthAction}
-              className="hidden md:flex items-center gap-2 rounded-lg border-[1.5px] border-red-500/50 px-4 py-2 text-sm font-semibold text-red-500 transition-all hover:bg-red-50 hover:border-red-500"
+              className="hidden md:flex items-center gap-2 border border-red-500/50 px-6 py-2 text-sm font-semibold text-red-500 uppercase tracking-widest transition-all hover:bg-red-50 hover:border-red-500"
             >
               <LogOut size={16} strokeWidth={2.5} />
               Logout
@@ -128,7 +130,7 @@ export default function Header() {
           ) : (
             <button
               onClick={handleAuthAction}
-              className="hidden md:flex items-center gap-2 rounded-lg border-[1.5px] border-primary px-4 py-2 text-sm font-semibold text-primary transition-all hover:bg-primary/5 hover:border-primary/80"
+              className="hidden md:flex items-center gap-2 border border-[#D4AF37] px-6 py-2 text-sm font-semibold text-[#D4AF37] uppercase tracking-widest transition-all hover:bg-[#D4AF37] hover:text-white"
             >
               <User size={16} strokeWidth={2.5} />
               Login
@@ -137,7 +139,7 @@ export default function Header() {
 
           {/* Hamburger Menu Button */}
           <button
-            className="md:hidden p-1.5 text-primary hover:bg-accent rounded-lg transition-colors"
+            className="md:hidden p-1.5 text-[#D4AF37] hover:bg-[#D4AF37]/10 rounded-lg transition-colors"
             onClick={toggleMenu}
             aria-label="Toggle navigation menu"
           >
@@ -155,11 +157,11 @@ export default function Header() {
             onClick={toggleMenu}
           />
           {/* Side Drawer Panel */}
-          <div className="fixed top-0 right-0 bottom-0 w-[75vw] sm:w-[60vw] bg-card border-l border-border shadow-2xl z-100 md:hidden overflow-y-auto animate-in slide-in-from-right duration-300 ease-in-out">
+          <div className="fixed top-0 right-0 bottom-0 w-[75vw] sm:w-[60vw] bg-[#FDFBF7] border-l border-[#D4AF37]/20 shadow-2xl z-100 md:hidden overflow-y-auto animate-in slide-in-from-right duration-300 ease-in-out">
             <div className="flex flex-col h-full">
               {/* Header inside drawer */}
-              <div className="flex items-center justify-between p-4 border-b border-border">
-                <span className="text-lg font-bold text-primary">Menu</span>
+              <div className="flex items-center justify-between p-4 border-b border-[#D4AF37]/20">
+                <span className="text-lg font-serif font-bold text-[#D4AF37]">Menu</span>
                 <button
                   className="p-1.5 text-muted-foreground hover:bg-accent rounded-lg"
                   onClick={toggleMenu}
@@ -180,11 +182,10 @@ export default function Header() {
                       key={link.name}
                       href={link.href}
                       onClick={() => setIsMenuOpen(false)}
-                      className={`px-4 py-3 rounded-xl text-base font-semibold transition-all ${
-                        isActive
-                          ? "bg-primary text-primary-foreground shadow-sm"
-                          : "text-muted-foreground hover:bg-accent hover:text-primary"
-                      }`}
+                      className={`px-4 py-3 text-base uppercase tracking-wider font-semibold transition-all ${isActive
+                          ? "text-[#D4AF37] bg-[#D4AF37]/10 border-l-4 border-[#D4AF37]"
+                          : "text-[#1A1A1A]/70 hover:bg-black/5 hover:text-[#D4AF37]"
+                        }`}
                     >
                       {link.name}
                     </Link>
@@ -194,6 +195,8 @@ export default function Header() {
 
               {/* Footer inside drawer */}
               <div className="mt-auto p-4 border-t border-border space-y-4">
+
+
                 {isLoggedIn && (
                   <Link
                     href="/cart"
@@ -213,11 +216,10 @@ export default function Header() {
                 )}
 
                 <button
-                  className={`w-full flex items-center justify-center gap-2 rounded-xl border-[1.5px] py-3 text-base font-bold transition-all active:scale-95 ${
-                    isLoggedIn
+                  className={`w-full flex items-center justify-center gap-2 rounded-xl border-[1.5px] py-3 text-base font-bold transition-all active:scale-95 ${isLoggedIn
                       ? "border-red-500 text-red-500 hover:bg-red-50"
                       : "border-primary text-primary hover:bg-primary/5"
-                  }`}
+                    }`}
                   onClick={handleAuthAction}
                 >
                   {isLoggedIn ? (

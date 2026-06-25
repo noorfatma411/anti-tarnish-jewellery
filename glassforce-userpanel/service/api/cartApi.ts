@@ -42,8 +42,8 @@ export interface GetCartResponse {
 }
 
 export interface CheckoutRequest {
-    locationId: string;
-    jobType: "IN_SHOP" | "HOME_REPAIR" | "WORKSHOP_REPAIR";
+    locationId?: string;
+    jobType?: "IN_SHOP" | "HOME_REPAIR" | "WORKSHOP_REPAIR" | string;
     advanceAmount?: number;
     scheduledDate?: string;
     scheduledTime?: string;

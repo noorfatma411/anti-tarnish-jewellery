@@ -7,27 +7,27 @@ const products = [
     id: 1,
     name: "Lumina Signature Ring",
     price: "₹1,499",
-    image: "https://images.unsplash.com/photo-1605100804763-247f66129865?q=80&w=2787&auto=format&fit=crop",
+    image: "/images/bestseller-ring.png",
     badge: "Bestseller"
   },
   {
     id: 2,
     name: "Eternity Pearl Necklace",
     price: "₹2,299",
-    image: "https://images.unsplash.com/photo-1599643478524-fb524b071725?q=80&w=2787&auto=format&fit=crop",
+    image: "/images/category-necklaces.png",
     badge: "New Arrival"
   },
   {
     id: 3,
     name: "Classic Tennis Bracelet",
     price: "₹1,899",
-    image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=2940&auto=format&fit=crop"
+    image: "/images/category-bracelets.png"
   },
   {
     id: 4,
     name: "Halo Drop Earrings",
     price: "₹1,199",
-    image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=2787&auto=format&fit=crop"
+    image: "/images/category-earrings.png"
   }
 ];
 
@@ -60,18 +60,18 @@ export default function BestSellers() {
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                
+
                 {/* Quick Add Button on Hover */}
                 <div className="absolute bottom-4 left-4 right-4 translate-y-[120%] opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 z-10">
-                  <button className="w-full bg-white text-[#1A1A1A] font-semibold tracking-wide py-3 px-4 flex items-center justify-center gap-2 hover:bg-[#1A1A1A] hover:text-white transition-colors border border-transparent hover:border-white shadow-lg">
+                  <Link href={`/product-details?id=${product.id}`} className="w-full bg-white text-[#1A1A1A] font-semibold tracking-wide py-3 px-4 flex items-center justify-center gap-2 hover:bg-[#1A1A1A] hover:text-white transition-colors border border-transparent hover:border-white shadow-lg">
                     <ShoppingCart size={18} />
                     Add to Cart
-                  </button>
+                  </Link>
                 </div>
               </div>
-              
+
               <div className="flex flex-col space-y-2">
-                <Link href={`/product/${product.id}`} className="inline-block">
+                <Link href={`/product-details?id=${product.id}`} className="inline-block">
                   <h3 className="text-lg font-serif text-[#1A1A1A] group-hover:text-[#D4AF37] transition-colors line-clamp-1">
                     {product.name}
                   </h3>
@@ -83,9 +83,9 @@ export default function BestSellers() {
             </div>
           ))}
         </div>
-        
+
         <div className="mt-12 flex justify-center">
-          <Link 
+          <Link
             href="/shop"
             className="inline-flex items-center justify-center border border-[#1A1A1A] px-8 py-3.5 text-sm font-semibold tracking-widest text-[#1A1A1A] uppercase hover:bg-[#1A1A1A] hover:text-white transition-all duration-300"
           >

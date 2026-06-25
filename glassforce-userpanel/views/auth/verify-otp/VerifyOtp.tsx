@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, RefreshCcw } from "lucide-react";
 import { useState, useRef, KeyboardEvent, useEffect, FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -97,92 +98,93 @@ export default function VerifyOtp() {
   };
 
   return (
-    <div className="flex min-h-screen w-full bg-white font-sans overflow-hidden">
-      {/* Left Side: Branding and Stats */}
-      <div className="hidden lg:flex lg:w-1/2 bg-[#133B6C] flex-col justify-center items-center p-16 text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#133B6C] to-[#244787] opacity-50" />
+    <div className="flex h-screen w-full bg-[#FDFBF7] font-sans overflow-hidden">
+      {/* Left Side: Branding Image */}
+      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden flex-col justify-between p-16">
+        <Image 
+          src="/images/carousel-v2-2.png"
+          alt="Lumina Jewellery"
+          fill
+          className="object-cover object-center absolute inset-0 z-0"
+        />
+        {/* Dark overlay for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/60 z-10" />
 
-        <div className="relative z-10 space-y-12 w-full max-w-[440px]">
+        <div className="relative z-20 space-y-12 w-full max-w-[440px]">
           {/* Logo */}
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-base font-bold shadow-2xl">
-              GF
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#D4AF37] text-white text-lg font-serif italic shadow-2xl">
+              L
             </div>
             <div className="flex flex-col">
-              <span className="text-base font-extrabold leading-tight tracking-tight">
-                Glass Force
+              <span className="text-xl font-serif text-white tracking-wide">
+                Lumina
               </span>
-              <span className="text-[8px] font-medium tracking-widest text-white/60 uppercase">
-                Premium Auto Glass
+              <span className="text-[9px] font-semibold tracking-[0.2em] text-[#D4AF37] uppercase">
+                Premium Jewellery
               </span>
-            </div>
-          </div>
-
-          {/* Content */}
-          <div className="max-w-lg">
-            <h1 className="text-3xl font-bold leading-[1.2] tracking-tight mb-5">
-              Secure Your <br /> Account Access
-            </h1>
-            <p className="text-sm text-white/70 leading-relaxed font-light max-w-[380px]">
-              We&apos;ve sent a verification code to your registered device. Please
-              enter it to continue.
-            </p>
-          </div>
-
-          {/* Stats */}
-          <div className="flex gap-10">
-            <div>
-              <p className="text-2xl font-bold mb-0.5">500+</p>
-              <p className="text-[9px] text-white/50 uppercase tracking-[0.2em] font-medium">
-                Happy Customers
-              </p>
-            </div>
-            <div>
-              <p className="text-2xl font-bold mb-0.5">50+</p>
-              <p className="text-[9px] text-white/50 uppercase tracking-[0.2em] font-medium">
-                Workshops
-              </p>
-            </div>
-            <div>
-              <p className="text-2xl font-bold mb-0.5">12+</p>
-              <p className="text-[9px] text-white/50 uppercase tracking-[0.2em] font-medium">
-                States
-              </p>
             </div>
           </div>
         </div>
 
-        {/* Footer */}
-        <div className="absolute bottom-8 left-16 z-10">
-          <p className="text-[9px] text-white/30 tracking-wide">
-            © 2024 Glass Force. All rights reserved.
-          </p>
+        {/* Content & Stats at Bottom */}
+        <div className="relative z-20 w-full max-w-[440px] mt-auto">
+          <div className="mb-10">
+            <h1 className="text-4xl font-serif text-white leading-tight tracking-wide mb-4">
+              Secure Your <br /> Access.
+            </h1>
+            <p className="text-sm text-white/80 leading-relaxed font-light max-w-[380px]">
+              We&apos;ve sent a verification code to your registered email. Please enter it to continue.
+            </p>
+          </div>
+
+          {/* Pillars */}
+          <div className="flex gap-8 border-t border-white/20 pt-6">
+            <div>
+              <p className="text-lg font-serif text-white mb-1">18k Gold</p>
+              <p className="text-[9px] text-[#D4AF37] uppercase tracking-[0.2em] font-medium">
+                Premium Plating
+              </p>
+            </div>
+            <div>
+              <p className="text-lg font-serif text-white mb-1">Anti-Tarnish</p>
+              <p className="text-[9px] text-[#D4AF37] uppercase tracking-[0.2em] font-medium">
+                Water-Resistant
+              </p>
+            </div>
+            <div>
+              <p className="text-lg font-serif text-white mb-1">Lifetime</p>
+              <p className="text-[9px] text-[#D4AF37] uppercase tracking-[0.2em] font-medium">
+                Shine Guarantee
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 
       {/* Right Side: OTP Form */}
-      <div className="w-full lg:w-1/2 flex flex-col justify-center items-center p-6 md:p-10 bg-[#F9FAFB]">
+      <div className="w-full lg:w-1/2 flex flex-col justify-center items-center p-6 md:p-10 bg-white shadow-[-10px_0_30px_rgba(0,0,0,0.02)] z-30 overflow-y-auto">
         <div className="w-full max-w-[360px]">
           {/* Mobile Logo */}
-          <div className="flex lg:hidden items-center gap-2 mb-8 justify-center">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#133B6C] text-base font-bold text-white shadow-lg">
-              GF
+          <div className="flex lg:hidden items-center gap-3 mb-10 justify-center">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#D4AF37] text-white text-lg font-serif italic shadow-lg">
+              L
             </div>
-            <div className="flex flex-col">
-              <span className="text-base font-extrabold text-[#133B6C] leading-none">
-                Glass Force
+            <div className="flex flex-col text-center">
+              <span className="text-xl font-serif text-[#1A1A1A] tracking-wide">
+                Lumina
               </span>
-              <span className="text-[8px] font-medium text-[#A0A0A0] uppercase tracking-wider">
-                Premium Auto Glass
+              <span className="text-[9px] font-semibold text-[#D4AF37] uppercase tracking-[0.2em]">
+                Premium Jewellery
               </span>
             </div>
           </div>
 
           <div className="text-center mb-10">
-            <h2 className="text-2xl font-bold text-[#122434] tracking-tight mb-1.5">
+            <h2 className="text-3xl font-serif text-[#1A1A1A] tracking-wide mb-2">
               Verify OTP
             </h2>
-            <p className="text-[#A0A0A0] text-[13px] font-medium">
+            <p className="text-[#666666] text-[13px] font-light">
               Enter the 6-digit code sent to you
             </p>
           </div>
@@ -201,7 +203,7 @@ export default function VerifyOtp() {
                   onChange={(e) => handleChange(index, e.target.value)}
                   onKeyDown={(e) => handleKeyDown(index, e)}
                   disabled={loading}
-                  className="w-12 h-14 text-center text-xl font-bold bg-white border border-[#E0E5ED] rounded-xl focus:outline-none focus:ring-4 focus:ring-[#133B6C]/5 focus:border-[#133B6C] transition-all duration-300 disabled:opacity-50"
+                  className="w-12 h-14 text-center text-xl font-serif bg-[#FDFBF7] border border-[#E5E5E5] rounded-none focus:outline-none focus:ring-1 focus:ring-[#D4AF37] focus:border-[#D4AF37] transition-all duration-300 disabled:opacity-50 text-[#1A1A1A]"
                 />
               ))}
             </div>
@@ -209,18 +211,18 @@ export default function VerifyOtp() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2.5 bg-[#133B6C] text-white py-3.5 rounded-xl font-bold text-[13px] shadow-lg shadow-[#133B6C]/10 hover:bg-[#1A3154] transition-all duration-300 active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed"
+              className="w-full flex items-center justify-center gap-3 bg-[#1A1A1A] text-white py-4 rounded-none font-semibold tracking-widest uppercase text-[12px] hover:bg-[#D4AF37] transition-colors duration-300 active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed shadow-lg"
             >
-              {loading ? "Verifying..." : "Verify & Proceed"}
-              {!loading && <ArrowRight size={16} />}
+              {loading ? "VERIFYING..." : "VERIFY & PROCEED"}
+              {!loading && <ArrowRight size={16} strokeWidth={2} />}
             </button>
           </form>
 
           <div className="mt-10 text-center">
-            <p className="text-[13px] text-[#A0A0A0] font-medium mb-3">
+            <p className="text-[12px] text-[#666666] font-medium mb-3 tracking-wide">
               Didn&apos;t receive the code?
             </p>
-            <button className="flex items-center justify-center gap-2 mx-auto text-[#133B6C] font-bold text-[13px] hover:underline group">
+            <button className="flex items-center justify-center gap-2 mx-auto text-[#1A1A1A] font-bold text-[11px] hover:text-[#D4AF37] transition-colors uppercase tracking-widest group">
               <RefreshCcw
                 size={14}
                 className="group-hover:rotate-180 transition-transform duration-500"
@@ -229,11 +231,11 @@ export default function VerifyOtp() {
             </button>
           </div>
 
-          <p className="mt-12 text-center text-[13px] text-[#A0A0A0] font-medium">
+          <p className="mt-12 text-center text-[12px] text-[#666666] font-medium tracking-wide">
             Back to{" "}
             <Link
               href="/login"
-              className="text-[#133B6C] font-bold hover:underline"
+              className="text-[#1A1A1A] font-bold hover:text-[#D4AF37] transition-colors uppercase tracking-widest"
             >
               Login
             </Link>
