@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ShoppingCart } from "lucide-react";
+import { ShoppingCart, Heart } from "lucide-react";
 
 const products = [
   {
@@ -62,10 +62,13 @@ export default function BestSellers() {
                 />
 
                 {/* Quick Add Button on Hover */}
-                <div className="absolute bottom-4 left-4 right-4 translate-y-[120%] opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 z-10">
-                  <Link href={`/product-details?id=${product.id}`} className="w-full bg-white text-[#1A1A1A] font-semibold tracking-wide py-3 px-4 flex items-center justify-center gap-2 hover:bg-[#1A1A1A] hover:text-white transition-colors border border-transparent hover:border-white shadow-lg">
+                <div className="absolute bottom-4 left-4 right-4 translate-y-[120%] opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 z-10 flex gap-2">
+                  <Link href={`/product-details?id=${product.id}`} className="flex-1 bg-white text-[#1A1A1A] font-semibold tracking-wide py-3 px-4 flex items-center justify-center gap-2 hover:bg-[#1A1A1A] hover:text-white transition-colors border border-transparent hover:border-white shadow-lg">
                     <ShoppingCart size={18} />
                     Add to Cart
+                  </Link>
+                  <Link href="/favorites" className="w-[48px] bg-white text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white transition-colors border border-transparent hover:border-white shadow-lg flex items-center justify-center shrink-0">
+                    <Heart size={18} />
                   </Link>
                 </div>
               </div>
